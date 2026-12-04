@@ -1,0 +1,2947 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prof. Dr. Muhammad Umar — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Reference Design System Tokens (profdrfmsiddiqui.com) */
+    --primary: #25856C;
+    --primary-dark: #005E4E;
+    --primary-light: #00B090;
+    --indigo: #312367;
+    --accent: #E8872F;
+    --accent-hover: #d47520;
+    --text-dark: #191919;
+    --text-main: #312367;
+    --text-body: #475569;
+    --text-muted: #54595F;
+    --bg-slate: #F8FAFC;
+    --bg-blush: #FFF6F6;
+    --bg-cream: #FFF6E8;
+    --white: #FFFFFF;
+    --border: #E2E8F0;
+    --footer-bg: #091630;
+    --shadow-card: 0px 0px 10px 0px rgba(202, 202, 202, 0.5);
+    --shadow-soft: 0px 0px 7px 0px rgba(150, 150, 150, 0.14);
+    --shadow-strong: 0px 12px 32px rgba(49, 35, 103, 0.08);
+    --container-max: 1140px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text-body);
+    background-color: var(--white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--indigo);
+    line-height: 1.3;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  a:hover {
+    color: var(--primary);
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ========== NAVIGATION (Transparent Over Hero like Reference) ========== */
+  #navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  #navbar.scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(9, 22, 48, 0.08);
+  }
+
+  .nav-container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .logo-main {
+    font-weight: 800;
+    font-size: 1.32rem;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+
+  .logo-sub {
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: var(--indigo);
+    letter-spacing: 0.01em;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 6px 2px;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.25s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--primary);
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    width: 100%;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 9px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 2.5px;
+    width: 100%;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  /* ========== HERO SECTION (Reference f836cfe Exact Proportions) ========== */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    background: linear-gradient(125deg, #d7ebe6 0%, #e8f2f7 48%, #f6fafd 100%);
+    padding: 86px 0 0;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .hero-bg-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-bg-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(246, 250, 253, 0.56) 0%, rgba(246, 250, 253, 0.28) 52%, rgba(255, 255, 255, 0.1) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 24%, rgba(248, 250, 252, 0.55) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 0 130px;
+  }
+
+  .hero-rotator {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--indigo);
+    min-height: 28px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-rotator span {
+    display: inline-block;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 3.4vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+    color: var(--indigo);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 .accent-em {
+    color: var(--primary);
+  }
+
+  .hero .hero-lead {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text-body);
+    margin-bottom: 26px;
+    max-width: 540px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 26px;
+    border-radius: 5px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid transparent;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(37, 133, 108, 0.25);
+  }
+
+  .btn-secondary {
+    background-color: var(--accent);
+    color: var(--white);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--accent-hover);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(232, 135, 47, 0.25);
+  }
+
+  .hero-portrait-col {
+    align-self: end;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+  }
+
+  .hero-portrait-stage {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .hero-portrait-img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    max-height: 580px;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+    filter: drop-shadow(0 16px 30px rgba(9, 22, 48, 0.14));
+  }
+
+  /* When image is a rectangular JPG with a studio background, softly feather its outer edge */
+  .hero-portrait-img.soft-blend {
+    max-height: 520px;
+    object-fit: cover;
+    object-position: top center;
+    -webkit-mask-image: radial-gradient(ellipse 68% 84% at 50% 45%, #000 54%, transparent 98%);
+    mask-image: radial-gradient(ellipse 68% 84% at 50% 45%, #000 54%, transparent 98%);
+  }
+
+  .portrait-fallback {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .portrait-fallback svg {
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 16px 32px rgba(49, 35, 103, 0.12));
+  }
+
+  /* ========== FLOATING STATS & METRICS STRIP (Reference 2f712b1 3-Column Card) ========== */
+  .stats-band {
+    background: var(--bg-slate);
+    padding-bottom: 50px;
+  }
+
+  .floating-stats-card {
+    position: relative;
+    z-index: 10;
+    margin-top: -96px;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: var(--shadow-card);
+    padding: 30px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .stat-item {
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-right: 1px dashed var(--primary);
+  }
+
+  .stat-item:last-child {
+    border-right: none;
+  }
+
+  .stat-icon-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: var(--bg-blush);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  .metrics-section {
+    padding-top: 48px;
+  }
+
+  .metrics-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .metrics-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: 6px;
+  }
+
+  .metrics-header p {
+    color: var(--text-body);
+    font-size: 1rem;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .metric-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border-bottom: 4px solid var(--primary);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-strong);
+  }
+
+  .metric-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .metric-label {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: 4px;
+  }
+
+  .metric-source {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* ========== SHARED SECTION HEADER ========== */
+  section {
+    padding: 80px 0;
+  }
+
+  .section-header {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: 10px;
+  }
+
+  .section-header p {
+    color: var(--text-body);
+    font-size: 1.02rem;
+  }
+
+  .section-header-left {
+    border-left: 10px solid var(--primary);
+    padding-left: 20px;
+    text-align: left;
+    margin: 0 0 36px;
+  }
+
+  /* ========== ABOUT SECTION (2-Column + 01-05 Pillars) ========== */
+  #about {
+    background: var(--bg-slate);
+    padding-top: 30px;
+  }
+
+  .about-content {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  .about-text .section-eyebrow {
+    margin-bottom: 4px;
+  }
+
+  .about-text h2 {
+    font-size: 2.1rem;
+    margin-bottom: 16px;
+  }
+
+  .about-text h3 {
+    font-size: 1.35rem;
+    color: var(--primary);
+    margin-bottom: 14px;
+  }
+
+  .about-text p {
+    margin-bottom: 16px;
+    color: var(--text-body);
+  }
+
+  .highlight-box {
+    background: var(--white);
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 20px 0;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .highlight-box p {
+    margin: 0;
+    font-style: italic;
+    color: var(--indigo);
+    font-weight: 500;
+  }
+
+  .about-pillars-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    margin-top: 18px;
+    list-style: none;
+  }
+
+  .about-pillars-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--indigo);
+  }
+
+  .about-pillars-list li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .about-right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-image {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .about-image .image-wrapper {
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--primary);
+  }
+
+  .about-image img.umar-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .about-mini-caption strong {
+    display: block;
+    color: var(--indigo);
+    font-size: 1.05rem;
+  }
+
+  .about-mini-caption span {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .pillar-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .pillar-num {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 36px;
+  }
+
+  .pillar-info h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: 2px;
+  }
+
+  .pillar-info p {
+    font-size: 14px;
+    color: var(--text-body);
+    margin: 0;
+  }
+
+  /* ========== RECOGNITION / ACHIEVEMENTS (Emerald Section) ========== */
+  #achievements {
+    background: var(--primary);
+    color: var(--white);
+  }
+
+  #achievements .section-eyebrow {
+    color: var(--bg-blush);
+  }
+
+  #achievements .section-header h2 {
+    color: var(--white);
+  }
+
+  #achievements .section-header p {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .award-card {
+    background: rgba(49, 35, 103, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    padding: 26px;
+    transition: background-color 0.35s ease, transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .award-card:hover {
+    background: rgba(49, 35, 103, 0.36);
+    border-color: var(--white);
+    transform: translateY(-4px);
+  }
+
+  .award-icon-large {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+
+  .award-card .year {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--bg-cream);
+  }
+
+  .award-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .award-card p {
+    font-size: 0.95rem;
+    color: var(--border);
+    line-height: 1.55;
+  }
+
+  /* ========== HORIZONTAL ZIG-ZAG TIMELINE + EXPERIENCES ROWS ========== */
+  #career {
+    background: var(--bg-slate);
+  }
+
+  .career-identity-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .career-identity-header .name-line {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--indigo);
+  }
+
+  .career-identity-header .cred-line {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-body);
+    margin: 4px 0 8px;
+  }
+
+  .career-identity-header h2 {
+    font-size: clamp(1.85rem, 3vw, 2.3rem);
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .career-identity-header p {
+    color: var(--text-body);
+  }
+
+  /* Zig-Zag Emerald Timeline (Directly from Reference Site) */
+  .timeline-wrapper {
+    padding: 30px 0 40px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    margin-bottom: 24px;
+  }
+
+  .timeline-container {
+    position: relative;
+    min-width: 920px;
+    width: 100%;
+    padding: 115px 30px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    right: 30px;
+    height: 2px;
+    background: #E5E7EB;
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+
+  .timeline-progress {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    height: 2px;
+    width: 0;
+    transform: translateY(-50%);
+    z-index: 1;
+    background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary-light) 50%, var(--primary-dark) 100%);
+    background-size: 200% 100%;
+    box-shadow: 0 0 10px rgba(0, 133, 109, 0.45);
+  }
+
+  .animate-active .timeline-progress {
+    animation: expandProgress 1.8s cubic-bezier(.22,1,.36,1) forwards, shimmer 3s infinite linear;
+  }
+
+  .tz-item {
+    position: relative;
+    z-index: 2;
+    width: 195px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+  }
+
+  .animate-active .tz-item {
+    animation: fadeInScale 0.6s ease-out forwards;
+  }
+
+  .tz-dot {
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 0 4px var(--bg-slate);
+  }
+
+  .tz-item:hover .tz-dot {
+    background: var(--primary);
+    transform: translate(-50%, -50%) scale(1.35);
+    box-shadow: 0 0 0 6px rgba(37, 133, 108, 0.2);
+  }
+
+  .tz-content {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    padding: 8px;
+  }
+
+  .tz-item:nth-child(odd) .tz-content {
+    bottom: 50%;
+    margin-bottom: 30px;
+  }
+
+  .tz-item:nth-child(odd)::after {
+    content: '';
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: 2px;
+    height: 25px;
+    background: linear-gradient(to top, var(--primary), transparent);
+    transform: translateX(-50%);
+  }
+
+  .tz-item:nth-child(even) .tz-content {
+    top: 50%;
+    margin-top: 30px;
+  }
+
+  .tz-item:nth-child(even)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 25px;
+    background: linear-gradient(to bottom, var(--primary), transparent);
+    transform: translateX(-50%);
+  }
+
+  .tz-year {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+
+  .tz-text {
+    font-size: 13.5px;
+    color: #111827;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .tz-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6B7280;
+    font-weight: 500;
+  }
+
+  .animate-active .tz-item:nth-child(3) { animation-delay: 0.15s; }
+  .animate-active .tz-item:nth-child(4) { animation-delay: 0.35s; }
+  .animate-active .tz-item:nth-child(5) { animation-delay: 0.55s; }
+  .animate-active .tz-item:nth-child(6) { animation-delay: 0.75s; }
+  .animate-active .tz-item:nth-child(7) { animation-delay: 0.95s; }
+
+  @keyframes expandProgress { to { width: calc(100% - 60px); } }
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Experiences Rows (Reference ddb019d Pattern) */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 28px;
+    align-items: start;
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+  }
+
+  .timeline-date {
+    background: var(--indigo);
+    color: var(--white);
+    padding: 12px 24px;
+    border-bottom: 5px solid var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: 6px;
+  }
+
+  .timeline-content h4 {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .timeline-content p {
+    color: var(--text-body);
+    margin-bottom: 10px;
+  }
+
+  .timeline-content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .timeline-content li {
+    font-size: 0.94rem;
+    color: var(--text-body);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .timeline-content li::before {
+    content: '•';
+    color: var(--primary);
+    font-weight: 800;
+    position: absolute;
+    left: 0;
+  }
+
+  .role-tag-sm {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--primary);
+    color: var(--indigo);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* ========== ACADEMIC PROFILE (Orange Bottom-Bordered Cards) ========== */
+  #academic {
+    background: var(--white);
+  }
+
+  .academic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .academic-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 30px 28px;
+    box-shadow: var(--shadow-card);
+    border-bottom: 10px solid var(--accent);
+  }
+
+  .academic-card h3 {
+    font-size: 1.35rem;
+    color: var(--indigo);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .academic-subhead {
+    font-size: 1.15rem !important;
+    color: var(--indigo) !important;
+    border-bottom: 2px solid var(--accent) !important;
+    padding-bottom: 6px !important;
+    margin: 24px 0 12px !important;
+  }
+
+  .academic-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .academic-card li {
+    font-size: 0.95rem;
+    color: var(--text-body);
+    line-height: 1.5;
+    padding: 8px 12px;
+    background: var(--bg-slate);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+  }
+
+  .year-tag-sm {
+    display: inline-block;
+    background: var(--indigo);
+    color: var(--white);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+
+  /* ========== PUBLICATIONS (Reference Impact & Research Section) ========== */
+  #publications {
+    background: var(--bg-slate);
+  }
+
+  .research-highlight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .research-emerald-card {
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 15px;
+    padding: 32px;
+    border-bottom: 6px solid var(--primary-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .research-emerald-card h3 {
+    color: var(--bg-blush);
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+  }
+
+  .research-emerald-card .sub {
+    color: var(--bg-blush);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .research-stats-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 18px;
+  }
+
+  .research-stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: var(--bg-blush);
+  }
+
+  .research-side-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .research-mini-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .research-mini-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .research-mini-card h4 {
+    font-size: 1.08rem;
+    color: var(--indigo);
+    margin-bottom: 6px;
+  }
+
+  .research-mini-card p {
+    font-size: 0.92rem;
+    color: var(--text-body);
+    margin-bottom: 10px;
+  }
+
+  .pill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill-tag {
+    background: var(--white);
+    color: var(--indigo);
+    border: 1px solid var(--primary);
+    border-radius: 100px;
+    padding: 2px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .publications-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .filter-btn {
+    background: var(--white);
+    color: var(--indigo);
+    border: 1px solid var(--primary);
+    border-radius: 100px;
+    padding: 9px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(37, 133, 108, 0.2);
+  }
+
+  .publications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .publication-item {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: var(--shadow-soft);
+    border-left: 8px solid var(--primary);
+  }
+
+  .publication-item.is-hidden {
+    display: none;
+  }
+
+  .publication-item .year {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .publication-item h4 {
+    font-size: 1.35rem;
+    color: var(--indigo);
+    margin-bottom: 18px;
+  }
+
+  .pub-subhead {
+    font-weight: 700;
+    color: var(--indigo);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+    margin: 18px 0 10px;
+    font-size: 1.02rem;
+  }
+
+  .pub-list-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pub-entry {
+    padding: 10px 14px;
+    background: var(--bg-slate);
+    border-radius: 8px;
+    font-size: 0.94rem;
+    color: var(--text-body);
+    line-height: 1.55;
+  }
+
+  .year-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 5px;
+    margin-right: 8px;
+  }
+
+  .role-tag {
+    display: inline-block;
+    margin-left: 8px;
+    background: var(--white);
+    color: var(--indigo);
+    border: 1px solid var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 1px 9px;
+    border-radius: 999px;
+  }
+
+  /* ========== EXPERTISE (Reference Hover Cards) ========== */
+  #expertise {
+    background: var(--white);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .skill-card {
+    background: var(--bg-slate);
+    border-radius: 12px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+  }
+
+  .skill-card:hover {
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-4px);
+    border-color: var(--primary);
+  }
+
+  .skill-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(37, 133, 108, 0.12);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    margin-bottom: 14px;
+  }
+
+  .skill-card h3 {
+    font-size: 1.18rem;
+    color: var(--indigo);
+    margin-bottom: 14px;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .skill-list li {
+    font-size: 0.93rem;
+    color: var(--text-body);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .skill-list li::before {
+    content: '✓';
+    color: var(--primary);
+    font-weight: 700;
+    position: absolute;
+    left: 0;
+  }
+
+  /* ========== COMMUNITY SERVICE ========== */
+  #community {
+    background: var(--bg-slate);
+  }
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .community-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow-card);
+    border-bottom: 8px solid var(--accent);
+  }
+
+  .community-card h3 {
+    font-size: 1.35rem;
+    color: var(--indigo);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .community-card p {
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+    color: var(--text-body);
+  }
+
+  .community-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .community-card li {
+    font-size: 0.95rem;
+    color: var(--text-body);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .community-card li::before {
+    content: '•';
+    color: var(--primary);
+    font-weight: 800;
+    position: absolute;
+    left: 0;
+  }
+
+  /* ========== CONTACT SECTION ========== */
+  #contact {
+    background: var(--white);
+  }
+
+  .contact-content {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-item {
+    background: var(--bg-slate);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .contact-item:hover {
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-details h4 {
+    font-size: 1rem;
+    color: var(--indigo);
+    margin-bottom: 4px;
+  }
+
+  .contact-details p, .contact-details a {
+    font-size: 0.95rem;
+    color: var(--text-body);
+    font-weight: 500;
+  }
+
+  .contact-details a:hover {
+    color: var(--primary);
+  }
+
+  .contact-form {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+    border-top: 6px solid var(--primary);
+  }
+
+  .contact-form h3 {
+    font-size: 1.4rem;
+    color: var(--indigo);
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--indigo);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    color: var(--indigo);
+    background: var(--white);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 133, 108, 0.14);
+  }
+
+  /* ========== FOOTER (Reference #091630 Navy Footer) ========== */
+  footer {
+    background: var(--footer-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    color: rgba(255, 250, 235, 0.72);
+    padding: 56px 0 0;
+  }
+
+  .footer-content {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr 1.1fr 1fr;
+    gap: 32px;
+  }
+
+  .footer-section h3 {
+    color: var(--border);
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+  }
+
+  .footer-section p,
+  .footer-section a {
+    display: block;
+    font-size: 14px;
+    color: rgba(255, 250, 235, 0.72);
+    line-height: 1.75;
+    margin-bottom: 4px;
+  }
+
+  .footer-section a:hover {
+    color: var(--white);
+  }
+
+  .social-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0 !important;
+  }
+
+  .social-link:hover {
+    background: var(--primary);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 18px 24px;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.48);
+  }
+
+  /* ========== BACK TO TOP & REVEAL ========== */
+  .back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(232, 135, 47, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    z-index: 999;
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    background: var(--primary);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .hero-grid,
+    .about-content,
+    .research-highlight-grid,
+    .academic-grid,
+    .community-grid,
+    .contact-content {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-item {
+      border-right: none;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .awards-grid,
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: flex;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 16px 24px 24px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 12px 24px rgba(9, 22, 48, 0.1);
+      gap: 8px;
+    }
+
+    .nav-links.open {
+      display: flex;
+    }
+
+    .hero {
+      padding: 96px 0 0;
+      min-height: auto;
+    }
+
+    .hero-content {
+      align-items: center;
+      text-align: center;
+      padding: 10px 0 24px;
+    }
+
+    .hero-portrait-img {
+      max-width: 340px;
+    }
+
+    .portrait-fallback {
+      max-width: 300px;
+    }
+
+    .floating-stats-card {
+      margin-top: -50px;
+    }
+
+    .stats-grid,
+    .metrics-grid,
+    .awards-grid,
+    .skills-grid,
+    .about-pillars-list,
+    .footer-content {
+      grid-template-columns: 1fr;
+    }
+
+    .timeline-wrapper {
+      display: block;
+    }
+
+    .timeline-container {
+      min-width: auto;
+      flex-direction: column;
+      padding: 20px 10px;
+    }
+
+    .timeline-line,
+    .timeline-progress {
+      width: 3px;
+      height: 100%;
+      left: 18px;
+      top: 0;
+      right: auto;
+      transform: none;
+    }
+
+    .tz-item {
+      width: 100%;
+      flex-direction: row;
+      align-items: flex-start;
+      padding-left: 40px;
+      margin-bottom: 24px;
+    }
+
+    .tz-item::after {
+      display: none !important;
+    }
+
+    .tz-dot {
+      left: 18px;
+      top: 6px;
+      transform: translateX(-50%);
+    }
+
+    .tz-content {
+      position: relative;
+      text-align: left;
+      margin: 0 !important;
+      top: auto !important;
+      bottom: auto !important;
+      padding: 0;
+    }
+
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-main">Prof. Dr. Muhammad Umar</span>
+        <span class="logo-sub">MBBS, FCPS, FRCP • Former Vice Chancellor, RMU</span>
+      </a>
+      <button type="button" aria-label="Toggle navigation" aria-expanded="false" class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#academic">Academic Profile</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <!-- Dreamy Lens-Blurred Glass Atrium Backdrop (No sharp stripes) -->
+    <svg class="hero-bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="atriumBase" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d2eae3" />
+          <stop offset="45%" stop-color="#e5f1f7" />
+          <stop offset="100%" stop-color="#f7fafc" />
+        </linearGradient>
+        <filter id="lensBokeh" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="52" />
+        </filter>
+        <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="34" />
+        </filter>
+      </defs>
+      <rect width="1600" height="900" fill="url(#atriumBase)" />
+      <g filter="url(#lensBokeh)">
+        <ellipse cx="140" cy="220" rx="280" ry="300" fill="#a7d7ca" opacity="0.58" />
+        <ellipse cx="380" cy="540" rx="240" ry="260" fill="#c7e6de" opacity="0.45" />
+        <ellipse cx="780" cy="180" rx="380" ry="240" fill="#ffffff" opacity="0.82" />
+        <ellipse cx="1160" cy="360" rx="400" ry="320" fill="#dbeaf4" opacity="0.72" />
+        <ellipse cx="1480" cy="580" rx="320" ry="280" fill="#c6dce9" opacity="0.55" />
+        <ellipse cx="900" cy="760" rx="520" ry="180" fill="#ffffff" opacity="0.78" />
+      </g>
+      <g filter="url(#softGlow)" opacity="0.6">
+        <polygon points="420,0 640,0 500,900 260,900" fill="#ffffff" />
+        <polygon points="860,0 1080,0 960,900 720,900" fill="#ffffff" />
+        <polygon points="1220,0 1440,0 1340,900 1120,900" fill="#f3f8fc" />
+      </g>
+    </svg>
+    <div class="hero-bg-scrim"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-rotator">
+          <span id="heroRoleText">Former Vice Chancellor, Rawalpindi Medical University</span>
+        </div>
+        <h1>Prof. Dr. <span class="accent-em">Muhammad Umar</span> — Four Decades of Leadership in Medicine</h1>
+        <p class="hero-lead">
+          Former Vice Chancellor of Rawalpindi Medical University and Distinguished Gastroenterologist &amp; Hepatologist (MBBS, FCPS, FRCP (London), FRCP (Glasgow), FACG, AGAF, FASGE). Honoured with Hilal-i-Imtiaz &amp; Sitara-i-Imtiaz for transformative medical education, research, and healthcare leadership.
+        </p>
+        <a href="#about" class="btn btn-primary">Learn More &rsaquo;</a>
+      </div>
+
+      <div class="hero-portrait-col">
+        <div class="hero-portrait-stage">
+          <img
+            id="heroPortrait"
+            class="hero-portrait-img soft-blend"
+            src="https://profumar.com/wp-content/uploads/2026/10/Prof-M-Umar.jpg"
+            alt="Portrait of Prof. Dr. Muhammad Umar"
+          />
+          <div id="portraitFallback" class="portrait-fallback" aria-label="Prof. Dr. Muhammad Umar">
+            <svg viewBox="0 0 380 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#312367" />
+                  <stop offset="100%" stop-color="#1e1545" />
+                </linearGradient>
+                <linearGradient id="glowRing" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#25856C" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#312367" stop-opacity="0.06" />
+                </linearGradient>
+              </defs>
+              <circle cx="190" cy="185" r="145" fill="url(#glowRing)" />
+              <!-- Head & shoulders clean editorial silhouette -->
+              <circle cx="190" cy="138" r="56" fill="#25856C" opacity="0.9" />
+              <path d="M58 440 C64 316 112 252 190 252 C268 252 316 316 322 440 Z" fill="url(#suitGrad)" />
+              <polygon points="190,252 162,330 190,390 218,330" fill="#ffffff" opacity="0.95" />
+              <polygon points="190,266 179,346 190,382 201,346" fill="#25856C" />
+              <text x="190" y="150" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="34" font-weight="800">MU</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS & RESEARCH METRICS BAND ========== -->
+  <div class="stats-band">
+    <div class="container">
+      <div class="floating-stats-card reveal">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-icon-pill">🎓</span>
+            <div class="stat-label">Years of Service</div>
+            <div class="stat-number" data-target="40">40+</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon-pill">📄</span>
+            <div class="stat-label">Research Publications</div>
+            <div class="stat-number" data-target="200">200+</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon-pill">📚</span>
+            <div class="stat-label">Books Authored</div>
+            <div class="stat-number" data-target="7">7+</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-section">
+        <div class="metrics-header reveal">
+          <h2>📊 Research Impact Metrics</h2>
+          <p>Citation metrics from Google Scholar and ResearchGate</p>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card reveal">
+            <div class="metric-number">2,961+</div>
+            <div class="metric-label">Google Scholar Citations</div>
+            <div class="metric-source">Google Scholar Profile</div>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-number">23+</div>
+            <div class="metric-label">h-index</div>
+            <div class="metric-source">Google Scholar</div>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-number">41+</div>
+            <div class="metric-label">i10-index</div>
+            <div class="metric-source">Publications with ≥10 citations</div>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-number">~200</div>
+            <div class="metric-label">Total Publications</div>
+            <div class="metric-source">ResearchGate &amp; Google Scholar</div>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-number">50+</div>
+            <div class="metric-label">International Lectures</div>
+            <div class="metric-source">Global Invited Talks</div>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-number">13+</div>
+            <div class="metric-label">PhD Programs Initiated</div>
+            <div class="metric-source">Academic Leadership</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text reveal">
+          <span class="section-eyebrow">About Prof. Dr. Muhammad Umar</span>
+          <h2>A Legacy of Excellence</h2>
+          <h3>A 40-Year Journey of Excellence</h3>
+          <p>Prof. Dr. Muhammad Umar stands as a pioneering figure in Pakistan's medical education landscape. As the inaugural Rawalian Principal of Rawalpindi Medical College and the founding Vice Chancellor of Rawalpindi Medical University, he has dedicated his career to advancing medical education and healthcare delivery.</p>
+          <div class="highlight-box">
+            <p>"In a testament to dedication and national commitment, Prof. Umar has served as Vice Chancellor since 2017 without accepting any pay, allowances, privileges, or official car from the Government of Punjab and HEC — a service entirely voluntary and exemplifying true leadership."</p>
+          </div>
+          <p>His remarkable journey began as a distinguished graduate of the second batch of Rawalpindi Medical College in 1981, where he graduated with distinction and received multiple academic awards. Throughout his career, Dr. Umar achieved numerous milestones, becoming the first Rawalian FCPS, Assistant Professor, Professor, and ultimately Principal at RMC.</p>
+          <p>Under his visionary leadership, Rawalpindi Medical University achieved remarkable recognition, being ranked as the top Medical University in Pakistan by Times Higher Education (THE) Impact Rankings in 2021 and 2023. The undergraduate MBBS program rose from 6th to 1st position in merit rankings within just three years.</p>
+          <ul class="about-pillars-list">
+            <li>Gastroenterology &amp; Hepatology</li>
+            <li>Medical Education Reform</li>
+            <li>Clinical Research Mentorship</li>
+            <li>Public Health &amp; Outreach</li>
+          </ul>
+        </div>
+
+        <div class="about-right-stack reveal">
+          <div class="about-image">
+            <div class="image-wrapper">
+              <img
+                class="umar-portrait"
+                src="https://profumar.com/wp-content/uploads/2026/10/Prof-M-Umar.jpg"
+                alt="Portrait of Prof. Dr. Muhammad Umar"
+                onerror="this.parentElement.style.display='none';"
+              />
+            </div>
+            <div class="about-mini-caption">
+              <strong>Prof. Dr. Muhammad Umar</strong>
+              <span>Four decades of transformative leadership in medical education and healthcare</span>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-num">01</div>
+            <div class="pillar-info">
+              <h4>Vice Chancellor &amp; CEO (2017 – 2026)</h4>
+              <p>Founding VC of Rawalpindi Medical University &amp; Allied Hospitals</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02</div>
+            <div class="pillar-info">
+              <h4>Principal (2013 – 2017)</h4>
+              <p>First Rawalian Principal of Rawalpindi Medical College</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03</div>
+            <div class="pillar-info">
+              <h4>Professor &amp; Chief of GI &amp; Hepatology</h4>
+              <p>Pioneered ERCP, EUS &amp; RFA in Northern Pakistan</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">04</div>
+            <div class="pillar-info">
+              <h4>National Honors</h4>
+              <p>Hilal-i-Imtiaz (2024) &amp; Sitara-i-Imtiaz (2015)</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">05</div>
+            <div class="pillar-info">
+              <h4>Global Research Leadership</h4>
+              <p>200+ Research Papers, 7+ Books &amp; WGO Guideline Author</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ACHIEVEMENTS ========== -->
+  <section id="achievements">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Recognition</span>
+        <h2>National Honors &amp; Recognition</h2>
+        <p>Celebrating excellence in medical service and leadership</p>
+      </div>
+      <div class="awards-grid">
+        <div class="award-card reveal">
+          <div class="award-icon-large">🏅</div>
+          <span class="year">2024</span>
+          <h3>Hilal-i-Imtiaz</h3>
+          <p>Conferred by President Asif Ali Zardari for distinguished medical services and outstanding contributions to healthcare.</p>
+        </div>
+        <div class="award-card reveal">
+          <div class="award-icon-large">⭐</div>
+          <span class="year">2015</span>
+          <h3>Sitara-i-Imtiaz</h3>
+          <p>Awarded by President Mamnoon Hussain for exceptional contributions to patient care and leadership in liver and gastrointestinal diseases.</p>
+        </div>
+        <div class="award-card reveal">
+          <div class="award-icon-large">🏆</div>
+          <span class="year">2021</span>
+          <h3>Punjab Governor Award</h3>
+          <p>Recognized for extraordinary performance as Vice Chancellor during challenging times.</p>
+        </div>
+        <div class="award-card reveal">
+          <div class="award-icon-large">🌟</div>
+          <span class="year">2010</span>
+          <h3>ACG Governor Award</h3>
+          <p>Best Services Governor Award by the American College of Gastroenterology.</p>
+        </div>
+        <div class="award-card reveal">
+          <div class="award-icon-large">📚</div>
+          <span class="year">2012</span>
+          <h3>HEC &amp; PMDC Best Professional Award</h3>
+          <p>Awarded for outstanding professional and educational services in advancing medical education.</p>
+        </div>
+        <div class="award-card reveal">
+          <div class="award-icon-large">🔬</div>
+          <span class="year">Multiple Years</span>
+          <h3>Sarwar Zuberi Research Award</h3>
+          <p>Presented by Pakistan Society of Gastroenterology for groundbreaking research in Hepatology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CAREER TIMELINE ========== -->
+  <section id="career">
+    <div class="container">
+      <div class="career-identity-header reveal">
+        <div class="name-line">Prof. Dr. Muhammad Umar</div>
+        <div class="cred-line">MBBS, FCPS, FRCP (London), FRCP (Glasgow), FACG, AGAF, FASGE</div>
+        <h2>Distinguished Career Journey</h2>
+        <p>Four decades of progressive leadership and clinical excellence</p>
+      </div>
+
+      <!-- Horizontal Animated Zig-Zag Milestone Strip (Reference Design) -->
+      <div class="timeline-wrapper animate-active">
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          <div class="timeline-progress"></div>
+
+          <div class="tz-item">
+            <div class="tz-dot"></div>
+            <div class="tz-content">
+              <span class="tz-year">1981</span>
+              <span class="tz-text">MBBS with Distinction</span>
+              <span class="tz-sub">Rawalpindi Medical College</span>
+            </div>
+          </div>
+
+          <div class="tz-item">
+            <div class="tz-dot"></div>
+            <div class="tz-content">
+              <span class="tz-year">1986</span>
+              <span class="tz-text">Assistant Professor</span>
+              <span class="tz-sub">First Rawalian Assistant Prof</span>
+            </div>
+          </div>
+
+          <div class="tz-item">
+            <div class="tz-dot"></div>
+            <div class="tz-content">
+              <span class="tz-year">2003</span>
+              <span class="tz-text">Professor &amp; Chief GI</span>
+              <span class="tz-sub">Holy Family Hospital</span>
+            </div>
+          </div>
+
+          <div class="tz-item">
+            <div class="tz-dot"></div>
+            <div class="tz-content">
+              <span class="tz-year">2013</span>
+              <span class="tz-text">Principal, RMC</span>
+              <span class="tz-sub">First Rawalian Principal</span>
+            </div>
+          </div>
+
+          <div class="tz-item">
+            <div class="tz-dot"></div>
+            <div class="tz-content">
+              <span class="tz-year">2017–2026</span>
+              <span class="tz-text">Vice Chancellor &amp; CEO</span>
+              <span class="tz-sub">Rawalpindi Medical University</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Experiences Rows -->
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2017 – 2026</div>
+          <div class="timeline-content">
+            <h3>Vice Chancellor &amp; CEO</h3>
+            <h4>Rawalpindi Medical University &amp; Allied Hospitals</h4>
+            <p>Founding VC transforming RMU into Pakistan's top-ranked medical university. Leading innovative curriculum reforms, research initiatives, and international collaborations.</p>
+            <ul>
+              <li><strong>CEO:</strong> Holy Family Hospital, Benazir Bhutto Hospital, Rawalpindi Teaching Hospital <span class="role-tag-sm">2013–2026</span></li>
+              <li><strong>Executive Director:</strong> Rawalpindi Institute of Cardiology (RIC) <span class="role-tag-sm">2020</span></li>
+              <li><strong>Executive Director:</strong> Rawalpindi Institute of Urology &amp; Transplant (RIUT) <span class="role-tag-sm">2021–2023</span></li>
+              <li><strong>Member:</strong> Prime Minister's Health Task Force &amp; Zero Diabetes Initiative <span class="role-tag-sm">2025</span></li>
+              <li><strong>Project Secretary:</strong> New Teaching Complex, RMU <span class="role-tag-sm">2009–Present</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2013 – 2017</div>
+          <div class="timeline-content">
+            <h3>Principal</h3>
+            <h4>Rawalpindi Medical College</h4>
+            <p>First Rawalian Principal, revolutionizing medical education through curriculum innovation and infrastructure development across three teaching hospitals.</p>
+            <ul>
+              <li><strong>Dean, Department of Medicine:</strong> Rawalpindi Medical College <span class="role-tag-sm">2010–2017</span></li>
+              <li><strong>Clinical Director:</strong> Holy Family Hospital <span class="role-tag-sm">2007–2010</span></li>
+              <li><strong>Secretary, Academic Council:</strong> Rawalpindi Medical College <span class="role-tag-sm">2008</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2003 – 2017</div>
+          <div class="timeline-content">
+            <h3>Professor of Medicine &amp; Chief</h3>
+            <h4>Gastroenterology and Hepatology Division</h4>
+            <p>Established first GI &amp; Liver Clinic, pioneered advanced endoscopic procedures including ERCP, EUS, and RFA in Northern Pakistan.</p>
+            <ul>
+              <li><strong>Head, Department of Medicine &amp; Gastroenterology:</strong> Holy Family Hospital <span class="role-tag-sm">2003–2017</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">1993 – 2003</div>
+          <div class="timeline-content">
+            <h3>Associate Professor of Medicine</h3>
+            <h4>Rawalpindi Medical College</h4>
+            <p>Advanced therapeutic endoscopy services, conducted pioneering research on Hepatitis B and C, established Rawalian Research Forum.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">1986 – 1993</div>
+          <div class="timeline-content">
+            <h3>Assistant Professor of Medicine</h3>
+            <h4>Rawalpindi Medical College</h4>
+            <p>First Rawalian to achieve Assistant Professor position, developed expertise in gastroenterology and hepatology.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">1985 – 1986</div>
+          <div class="timeline-content">
+            <h3>Senior Registrar, Medicine</h3>
+            <h4>Holy Family Hospital, Rawalpindi</h4>
+            <p>Advanced clinical training and patient care responsibilities.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">1982 – 1985</div>
+          <div class="timeline-content">
+            <h3>Registrar (Resident), Medicine</h3>
+            <h4>Holy Family Hospital, Rawalpindi</h4>
+            <p>Residency training in internal medicine with focus on gastroenterology.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">1982</div>
+          <div class="timeline-content">
+            <h3>Lecturer in Physiology</h3>
+            <h4>Rawalpindi Medical College</h4>
+            <p>Taught physiology to undergraduate medical students.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">1981 – 1982</div>
+          <div class="timeline-content">
+            <h3>House Officer (Medicine)</h3>
+            <h4>Holy Family Hospital, Rawalpindi</h4>
+            <p>Internship training in internal medicine.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">1981</div>
+          <div class="timeline-content">
+            <h3>MBBS with Distinction</h3>
+            <h4>Rawalpindi Medical College</h4>
+            <p>Best Graduate among male students, First Position in 2nd and 3rd Professional MBBS, President Gold Medal recipient.</p>
+            <ul>
+              <li><strong>Distinction:</strong> Forensic Medicine, 3rd Professional MBBS <span class="role-tag-sm">1979</span></li>
+              <li><strong>Honor:</strong> Pharmacology <span class="role-tag-sm">1979</span></li>
+              <li><strong>First Position:</strong> 2nd Professional MBBS <span class="role-tag-sm">1978</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ACADEMIC PROFILE ========== -->
+  <section id="academic">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Academic Credentials &amp; Leadership</span>
+        <h2>Academic Profile</h2>
+        <p>Qualifications, awards, and leadership positions spanning four decades</p>
+      </div>
+      <div class="academic-grid">
+        <div class="academic-card reveal">
+          <h3>🎓 Academic &amp; Professional Qualifications</h3>
+          <ul>
+            <li><span class="year-tag-sm">1985</span><strong>FCPS</strong> – Fellow of the College of Physicians and Surgeons, Pakistan (Medicine)</li>
+            <li><span class="year-tag-sm">2006</span><strong>FRCP (London)</strong> – Fellow, Royal College of Physicians, London</li>
+            <li><span class="year-tag-sm">2006</span><strong>FRCP (Glasgow)</strong> – Fellow, Royal College of Physicians, Glasgow</li>
+            <li><span class="year-tag-sm">2003</span><strong>FACG</strong> – Fellow, American College of Gastroenterology</li>
+            <li><span class="year-tag-sm">2007</span><strong>AGAF</strong> – Fellow, American Gastroenterology Association</li>
+            <li><span class="year-tag-sm">2022</span><strong>FPISM</strong> – Fellow, Pakistan Society of Internal Medicine</li>
+            <li><span class="year-tag-sm">2007</span><strong>ASGE</strong> – Member, American Society of Gastrointestinal Endoscopy</li>
+            <li><span class="year-tag-sm">1984</span><strong>MCPS</strong> – Member, College of Physicians and Surgeons Pakistan (Medicine)</li>
+            <li><span class="year-tag-sm">1981</span><strong>MBBS</strong> – With Distinction, Punjab University Lahore</li>
+            <li><span class="year-tag-sm">1974</span><strong>HSSC</strong> – Pre-Medical, First Division (72%), Murray College, Sialkot</li>
+            <li><span class="year-tag-sm">1972</span><strong>SSC</strong> – First Division (75%), High School Kotli Loharan, Sialkot <span class="role-tag-sm">First Position</span></li>
+          </ul>
+
+          <h3 class="academic-subhead">🏅 Awards &amp; Honors</h3>
+          <ul>
+            <li><span class="year-tag-sm">2024</span><strong>Hilal-i-Imtiaz</strong> – President of Pakistan</li>
+            <li><span class="year-tag-sm">2015</span><strong>Sitara-i-Imtiaz</strong> – President of Pakistan</li>
+            <li><span class="year-tag-sm">2010</span><strong>ACG Governor Award</strong> – American College of Gastroenterology</li>
+            <li><span class="year-tag-sm">2021</span><strong>Governor Award</strong> – Extraordinary Performance as VC RMU</li>
+            <li><span class="year-tag-sm">2012</span><strong>HEC &amp; PMDC Best Professional Award</strong></li>
+            <li><span class="year-tag-sm">Multiple</span><strong>Sarwar Zuberi Research Award</strong> – PSG</li>
+            <li><span class="year-tag-sm">1979</span><strong>President Gold Medal</strong> – 3rd Professional MBBS</li>
+            <li><span class="year-tag-sm">1979</span><strong>President College Crest</strong> – Distinction in Forensic Medicine</li>
+            <li><span class="year-tag-sm">2011</span><strong>Prime Minister's Appreciation</strong> – CLD Establishment</li>
+            <li><span class="year-tag-sm">2021</span><strong>Speaker Punjab Assembly Appreciation</strong> – COVID-19 Services</li>
+            <li><span class="year-tag-sm">2010</span><strong>Chief Minister KPK Appreciation</strong> – Flood Relief Project</li>
+          </ul>
+
+          <h3 class="academic-subhead">📚 Positions &amp; Academic Achievements</h3>
+          <ul>
+            <li><strong>Best Graduate</strong> – Amongst boys' students, session 1974-80</li>
+            <li><strong>Distinction</strong> – Forensic Medicine, 3rd Professional MBBS</li>
+            <li><strong>Honor</strong> – Pharmacology, 1979</li>
+            <li><strong>First Position</strong> – 3rd Professional MBBS, Rawalpindi Medical College, 1979</li>
+            <li><strong>First Position</strong> – 2nd Professional MBBS, Rawalpindi Medical College, 1978</li>
+          </ul>
+        </div>
+
+        <div class="academic-card reveal">
+          <h3>🏛️ Executive Leadership Summary</h3>
+          <ul>
+            <li><span class="year-tag-sm">2017–Present</span><strong>Vice Chancellor</strong> – Rawalpindi Medical University</li>
+            <li><span class="year-tag-sm">2013–2026</span><strong>CEO</strong> – Holy Family Hospital, Benazir Bhutto Hospital, Rawalpindi Teaching Hospital</li>
+            <li><span class="year-tag-sm">2020</span><strong>Executive Director</strong> – Rawalpindi Institute of Cardiology (RIC)</li>
+            <li><span class="year-tag-sm">2021–2023</span><strong>Executive Director</strong> – Rawalpindi Institute of Urology &amp; Transplant (RIUT)</li>
+            <li><span class="year-tag-sm">2013–2017</span><strong>Principal</strong> – Rawalpindi Medical College</li>
+            <li><span class="year-tag-sm">2003–2017</span><strong>Professor &amp; Chief</strong> – Gastroenterology &amp; Hepatology</li>
+            <li><span class="year-tag-sm">2010–2017</span><strong>Dean, Department of Medicine</strong> – Rawalpindi Medical College</li>
+            <li><span class="year-tag-sm">2025</span><strong>Member</strong> – Prime Minister's Health Task Force</li>
+            <li><span class="year-tag-sm">2025</span><strong>Member</strong> – Prime Minister's Zero Diabetes Initiative</li>
+            <li><span class="year-tag-sm">2009–Present</span><strong>Project Secretary</strong> – New Teaching Complex, RMU</li>
+          </ul>
+          <div style="margin-top: 20px; padding: 16px; background: var(--bg-slate); border-radius: 10px; border-left: 4px solid var(--primary);">
+            <p style="font-size: 0.95rem; color: var(--text-body); margin: 0;">
+              <strong>Full career timeline</strong> with detailed positions is available in the
+              <a href="#career" style="color: var(--primary); font-weight: 700; text-decoration: underline;">Career Journey</a> section above.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PUBLICATIONS ========== -->
+  <section id="publications">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Impact &amp; Research</span>
+        <h2>Research &amp; Publications</h2>
+        <p>Over 200 research papers, 7 books, and numerous international contributions</p>
+      </div>
+
+      <!-- Reference Emerald Impact Card + Focus Cards -->
+      <div class="research-highlight-grid reveal">
+        <div class="research-emerald-card">
+          <div>
+            <h3>200+ Publications</h3>
+            <div class="sub">National &amp; International Medical Literature</div>
+          </div>
+          <div class="research-stats-rows">
+            <div class="research-stat-row"><span>Google Scholar Citations</span><strong>2,961+</strong></div>
+            <div class="research-stat-row"><span>h-index / i10-index</span><strong>23+ / 41+</strong></div>
+            <div class="research-stat-row"><span>Authored Books &amp; Manuals</span><strong>7+</strong></div>
+            <div class="research-stat-row"><span>International Lectures</span><strong>50+</strong></div>
+          </div>
+        </div>
+
+        <div class="research-side-cards">
+          <div class="research-mini-card">
+            <h4>Hepatology &amp; Viral Hepatitis Guidelines</h4>
+            <p>World Gastroenterology Organisation (WGO) global guidelines and national consensus guidelines on Hepatitis B &amp; C.</p>
+            <div class="pill-tags">
+              <span class="pill-tag">Hepatitis C</span>
+              <span class="pill-tag">Hepatitis B</span>
+              <span class="pill-tag">WGO Guidelines</span>
+              <span class="pill-tag">Portal Hypertension</span>
+            </div>
+          </div>
+          <div class="research-mini-card">
+            <h4>Clinical Trials, Endoscopy &amp; Public Health</h4>
+            <p>Global trials including HALT-IT (The Lancet), dengue management, ERCP/EUS endoscopy, and RMU research model.</p>
+            <div class="pill-tags">
+              <span class="pill-tag">The Lancet</span>
+              <span class="pill-tag">ERCP &amp; EUS</span>
+              <span class="pill-tag">Dengue</span>
+              <span class="pill-tag">Medical Education</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="publications-filter reveal">
+        <button class="filter-btn active" data-filter="all">All Publications</button>
+        <button class="filter-btn" data-filter="international">International</button>
+        <button class="filter-btn" data-filter="national">National</button>
+        <button class="filter-btn" data-filter="books">Books &amp; Chapters</button>
+        <button class="filter-btn" data-filter="presentations">Presentations</button>
+      </div>
+
+      <div class="publications-list">
+        <!-- Presentations Tab -->
+        <div class="publication-item reveal" data-category="presentations">
+          <div class="year">🎤 SCIENTIFIC PAPER PRESENTATIONS</div>
+          <h4>National &amp; International Invited Lectures and Presentations</h4>
+          <div class="pub-list-compact">
+            <div class="pub-subhead">🇵🇰 National Presentations</div>
+            <div class="pub-entry"><span class="year-tag">1992</span><strong>“Endoscopic Gastritis”</strong> – Annual Medical Conference of Gastroenterology, Rawalpindi, Pakistan.</div>
+            <div class="pub-entry"><span class="year-tag">1997</span><strong>Clinical Spectrum of Liver Diseases due to HCV</strong> – PMA Conference, Rawalpindi, Pakistan.</div>
+            <div class="pub-entry"><span class="year-tag">1997</span><strong>Management of Acute Variceal Bleeding</strong> – Annual International Conference of Gastroenterology, Lahore, Pakistan.</div>
+            <div class="pub-entry"><span class="year-tag">1998</span><strong>Viral Hepatitis</strong> – National Conference of PMA, Rawalpindi, Pakistan.</div>
+            <div class="pub-entry"><span class="year-tag">1998</span><strong>Association of Duodenitis with Duodenal Ulcer</strong> – World Congress of Gastroenterology, Vienna, Austria.</div>
+            <div class="pub-entry"><span class="year-tag">2000</span><strong>Sero-epidemiology of HCV &amp; HBV in Northern Pakistan</strong> – SAARC Research Forum on Liver Disease, Aga Khan University, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2000</span><strong>Spectrum of Chronic Liver Diseases in Northern Pakistan</strong> – 16th International Conference of Gastroenterology, Peshawar.</div>
+            <div class="pub-entry"><span class="year-tag">2001</span><strong>Management of Variceal Bleeding</strong> – Guest Lecture, Aga Khan University, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2002</span><strong>Viral Hepatitis in Pakistan</strong> – Invited Lecture, 18th International Congress of Gastroenterology, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2002</span><strong>Recent Trends in Therapy of Hepatitis-B</strong> – Invited Lecture, 18th International Congress of Gastroenterology, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2002</span><strong>Natural History of Hepatitis C</strong> – Invited Lecture, 18th International Congress of Gastroenterology, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2002</span><strong>Management of Acute Variceal Bleeding</strong> – Liver Symposium, Holy Family Hospital, Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2002</span><strong>Sero-prevalence of Hepatitis B and C in Pakistan</strong> – Invited Lecture, Sindh Institute of Urology, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2002</span><strong>Progression of Hepatitis C from Acute Hepatitis to HCC</strong> – Liver Symposium, HFH, Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2003</span><strong>Management of Hepatitis C in the New Millennium</strong> – State-of-the-art Lecture, PSG Congress, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2003</span><strong>Sero-prevalence of Hepatitis in Pakistan</strong> – Invited Lecture, 19th PSG Congress, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2003</span><strong>Management of Acute Variceal Bleed</strong> – National Conference of PMA, Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2003</span><strong>Management of GERD</strong> – National Conference of PMA, Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2003</span><strong>Hepatitis B &amp; C</strong> – National Conference on Serious Health Hazards, Islamabad.</div>
+            <div class="pub-entry"><span class="year-tag">2003</span><strong>National Practice Guidelines for Management of Hepatitis B &amp; C</strong> – National Consultative Group Meeting, Islamabad.</div>
+            <div class="pub-entry"><span class="year-tag">2003</span><strong>Newer Trends in Management of Portal Hypertension</strong> – 3rd National Symposium of PSH, Aga Khan University, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2004</span><strong>Therapy for Chronic Hepatitis C Non-Responders &amp; Relapsers</strong> – 4th International Conference of PSH, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2005</span><strong>Preventive Strategies for Hepatitis B</strong> – PSG International Conference, Peshawar.</div>
+            <div class="pub-entry"><span class="year-tag">2007</span><strong>Extrahepatic Manifestation of Hepatitis C</strong> – PSG International Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2007</span><strong>Hepatitis B in Pakistan</strong> – PSH International Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Liver Transplantation in Pakistan</strong> – PSH International Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Seroprevalence of Hepatitis C in Pakistan</strong> – PSH International Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Treatment Strategies for Hepatitis C</strong> – PSG International Conference, Quetta.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Treatment of Hepatorenal Syndrome</strong> – PSH International Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Spectrum of Hepatitis C Disease in Pakistan</strong> – PSH International Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>National Consensus Guidelines on Diagnosis and Management of Hepatitis C</strong> – PSG International Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2010</span><strong>Understanding and Implementing National Consensus Guidelines for Hepatitis C</strong> – PSH International Conference, Bhurban.</div>
+            <div class="pub-entry"><span class="year-tag">2010</span><strong>Understanding and Implementing National Consensus Guidelines for Hepatitis C</strong> – PSG International Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2011</span><strong>PSH and PSG Hepatitis Treatment Guidelines</strong> – PSG Conference, FFH Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2012</span><strong>Is Conventional IFN Dead in 2012?</strong> – PSH Conference, PC Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2012</span><strong>Cost-Effective Approach in Treatment of Chronic Hepatitis C</strong> – PSG Conference, PC Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2012</span><strong>HCV / HBV-related HCC</strong> – 17th Cancer Conference, PC Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2013</span><strong>Hepatitis C in Pakistan</strong> – AFIP Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2013</span><strong>Hepatitis C in Pakistan</strong> – APPNA Meeting, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2015</span><strong>Stopping Treatment of Hepatitis B</strong> – AFIP Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2016</span><strong>Update on Hepatitis C Treatment in Special Populations</strong> – PSG Conference.</div>
+            <div class="pub-entry"><span class="year-tag">2016</span><strong>Discussion of PSH HCV Management Guidelines</strong> – PSH Conference, PC Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2017</span><strong>Management of Hepatitis B</strong> – PSG Conference, Karachi.</div>
+            <div class="pub-entry"><span class="year-tag">2018</span><strong>Eradication of Hepatitis C in Pakistan</strong> – PSG Conference, Lahore.</div>
+            <div class="pub-entry"><span class="year-tag">2022</span><strong>Research Model of RMU</strong> – Annual Research Conference of RMU, Rawalpindi.</div>
+            <div class="pub-entry"><span class="year-tag">2026</span><strong>Role of ALT in Diagnosis of Fatty Liver Disease</strong> – Mid Summer Conference PSIM, Nathia Gali, KPK.</div>
+            <div class="pub-entry"><span class="year-tag">2026</span><strong>National Academic Framework of Medical Education in Pakistan</strong> – Lady Ready Hospital, Peshawar, KPK.</div>
+
+            <div class="pub-subhead">🌍 International Presentations</div>
+            <div class="pub-entry"><span class="year-tag">2007</span><strong>Post Liver Transplant Experience in Pakistani Patients</strong> – APASL, Kyoto, Japan.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Pattern of ETR in Chronic Hepatitis C with INF+RIB</strong> – APASL, Seoul, Korea.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Hepatitis C in Pakistan</strong> – 8th Euro Asian Association of Gastroenterologists, Baku, Azerbaijan.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Role of Endotherapy in Acute Variceal Bleeding</strong> – Asia Pacific Digestive Week (APDW), New Delhi, India.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Cirrhotic versus Non-Cirrhotic Portal Hypertension</strong> – IASGO World Congress, Istanbul, Turkey.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Management of Hepato-renal Syndrome</strong> – 5th Hepato-Gastroenterology Congress, Istanbul, Turkey.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Management of Hepato-renal and Hepato-pulmonary Syndrome</strong> – Postgraduate Course, Cairo, Egypt.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Medical Management of Viral Related HCC</strong> – 4th Single Topic Conference, Bali, Indonesia.</div>
+            <div class="pub-entry"><span class="year-tag">2008</span><strong>Medical Management of Viral Related HCC</strong> – 16th International Postgraduate Course, Athens, Greece.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Endotherapy: Past, Present and Future</strong> – International Congress of Abu Dhabi.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>New Management Strategies for HCV Nonresponders and Relapsers</strong> – Damascus, Syria.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Management of Refractory Variceal Bleeding</strong> – 5th APASL Single Topic Conference, Istanbul, Turkey.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Controversies in Hepatitis B</strong> – Asia Hep Forum, Malaysia.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Endoscopic Management for Acute Variceal Bleed</strong> – IASGO Conference, Beijing, China.</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>OMED Standardization of Endoscopy Department in the Developing World</strong> – Gastro 2009, London, UK.</div>
+            <div class="pub-entry"><span class="year-tag">2010</span><strong>Prevention of Hepatitis B &amp; C in Hemodialysis Patients</strong> – 20th APASL Conference, Beijing, China.</div>
+            <div class="pub-entry"><span class="year-tag">2011</span><strong>Chronic Viral Hepatitis in Children</strong> – 21st APASL Conference, Bangkok, Thailand.</div>
+            <div class="pub-entry"><span class="year-tag">2011</span><strong>Management of Acute Variceal Bleeding: Current Standards</strong> – APDW 2011.</div>
+            <div class="pub-entry"><span class="year-tag">2011</span><strong>End Stage Liver Disease and Liver Transplant, Pakistani Perspective</strong> – International Liver Symposium, India.</div>
+            <div class="pub-entry"><span class="year-tag">2011</span><strong>WGO guidelines and cascades: from concept to clinical practice</strong> – Gastro Antalya, Turkey.</div>
+            <div class="pub-entry"><span class="year-tag">2011</span><strong>NASH in Myanmar</strong> – Invited Lecture.</div>
+            <div class="pub-entry"><span class="year-tag">2013</span><strong>Hepatitis C in Pakistan</strong> – RMCANA, USA.</div>
+            <div class="pub-entry"><span class="year-tag">2013</span><strong>A critical review of current strategies for management of chronic viral hepatitis C</strong> – APDW, Shanghai, China.</div>
+            <div class="pub-entry"><span class="year-tag">2014</span><strong>Stopping the Treatment of Hepatitis B</strong> – APDW, Bali, Indonesia.</div>
+            <div class="pub-entry"><span class="year-tag">2015</span><strong>Portal Hypertension</strong> – APASL, Turkey.</div>
+            <div class="pub-entry"><span class="year-tag">2018</span><strong>Challenges of Medical Education in Pakistan</strong> – APPNA Annual Meeting, Washington, USA.</div>
+            <div class="pub-entry"><span class="year-tag">2021</span><strong>University Resident Program in RMU</strong> – APPNA Annual Conference, Orlando, USA.</div>
+            <div class="pub-entry"><span class="year-tag">2023</span><strong>Excellence in Medical Education</strong> – RMCAANA Meeting, Orlando, USA.</div>
+            <div class="pub-entry"><span class="year-tag">2024</span><strong>Meeting the Sustainable Development Goals for a Medical University</strong> – APPNA RAMCAANA, Washington, UK.</div>
+            <div class="pub-entry"><span class="year-tag">2024</span><strong>Data-Driven Strategies for Hepatitis C Management (2013-2024)</strong> – 58th APAN, Tokyo, Japan.</div>
+            <div class="pub-entry"><span class="year-tag">2024</span><strong>RMU Research Model</strong> – Zoom Meeting Invited Lecture.</div>
+            <div class="pub-entry"><span class="year-tag">2025</span><strong>Gastroenterology Training in Pakistan</strong> – APGNA, Orlando, USA.</div>
+          </div>
+        </div>
+
+        <!-- Books & Chapters -->
+        <div class="publication-item reveal" data-category="books">
+          <div class="year">📚 BOOKS &amp; BOOK CHAPTERS</div>
+          <h4>Authored Books, Chapters, Manuals &amp; Guidelines</h4>
+          <div class="pub-list-compact">
+            <div class="pub-subhead">Book Chapters</div>
+            <div class="pub-entry"><span class="year-tag">1988</span><strong>Obstetrics and Perinatal Care for Developing Countries – Pakistan</strong><span class="role-tag">Contributing Author</span></div>
+            <div class="pub-entry"><span class="year-tag">2000</span><strong>Gynecology &amp; Obstetrics for Developing Countries</strong><span class="role-tag">Book Chapter</span></div>
+            <div class="pub-entry"><span class="year-tag">2010</span><strong>Liver Diseases – Chapter: "Sero-markers of Hepatitis B"</strong><span class="role-tag">Book Chapter Author</span></div>
+            <div class="pub-entry"><span class="year-tag">2011</span><strong>Gastroenterology – Chapter: "Chronic Pancreatitis"</strong><span class="role-tag">Book Chapter Author</span></div>
+            <div class="pub-entry"><span class="year-tag">2020</span><strong>Gynecology – Chapter: "Hyperglycemia in Pregnancy"</strong><span class="role-tag">Book Chapter Author</span></div>
+
+            <div class="pub-subhead">Clinical Manuals</div>
+            <div class="pub-entry"><span class="year-tag">1998</span><strong>Dealing with Hepatitis C: Diagnosis &amp; Treatment Guide</strong><span class="role-tag">Author</span></div>
+            <div class="pub-entry"><span class="year-tag">1998</span><strong>Hepatitis A, B &amp; C for Patient Education and Awareness</strong><span class="role-tag">Author</span></div>
+            <div class="pub-entry"><span class="year-tag">1999</span><strong>Training Manual for Specialists and Staff of Awareness Hospitals</strong><span class="role-tag">Author</span></div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Guidelines for House Officers</strong><span class="role-tag">Co-author</span></div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Hospital Formulary (First Edition)</strong><span class="role-tag">Author</span></div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Standard Operating Procedures (SOPs) for Health Professionals</strong><span class="role-tag">Author</span></div>
+            <div class="pub-entry"><span class="year-tag">2016</span><strong>Dengue: Training and Clinical Management Manual</strong><span class="role-tag">Author</span></div>
+            <div class="pub-entry"><span class="year-tag">2021</span><strong>Putting the Patient First</strong><span class="role-tag">Co-author</span></div>
+
+            <div class="pub-subhead">Clinical Practice Guidelines</div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Guidelines for the Management of Medical Emergencies</strong></div>
+            <div class="pub-entry"><span class="year-tag">2002</span><strong>Guidelines for Water Purification and Decontamination of Medical Equipment</strong></div>
+            <div class="pub-entry"><span class="year-tag">2015</span><strong>Hepatitis C Management Preventing Guideline (JRMC)</strong></div>
+
+            <div class="pub-subhead">Institutional Reports &amp; Public Health Publications</div>
+            <div class="pub-entry"><span class="year-tag">2021</span><strong>COVID-19 Response Report, Rawalpindi Medical University</strong></div>
+            <div class="pub-entry"><span class="year-tag">2022</span><strong>COVID-19 Response Report, Rawalpindi Medical University</strong></div>
+            <div class="pub-entry"><span class="year-tag">2022</span><strong>RMU Flood Relief Programme Report</strong></div>
+            <div class="pub-entry"><span class="year-tag">2022</span><strong>Breast Cancer Awareness Programme Report</strong></div>
+            <div class="pub-entry"><span class="year-tag">2002</span><strong>Burden of Liver Diseases in Teaching Hospitals of RMU (1998–2001)</strong></div>
+            <div class="pub-entry"><span class="year-tag">2009</span><strong>Disinfection and Hand Hygiene: Standard Hand Washing Steps</strong></div>
+          </div>
+        </div>
+
+        <!-- International Publications -->
+        <div class="publication-item reveal" data-category="international">
+          <div class="year">🌍 International Publications</div>
+          <h4>Complete List of International Research Papers</h4>
+          <div class="pub-list-compact">
+            <div class="pub-entry"><span class="year-tag">2003</span><strong>1.</strong> Hasnain SS, Umar M, Abbas Z, et al. Immunogenicity of 10 and 20μg hepatitis B vaccine in a two-dose schedule. <em>Vaccine.</em> 21(23):3179-85.</div>
+            <div class="pub-entry"><span class="year-tag">2010</span><strong>2.</strong> Umar M, Khaar HB, Ahmad M, et al. Hepatitis C in Pakistan: a review of available data. <em>Hepatitis Monthly.</em> 10(3):205.</div>
+            <div class="pub-entry"><span class="year-tag">2012</span><strong>3.</strong> Mirza S, Siddiqui AR, Hamid S, Umar M, et al. Extent of liver inflammation in predicting response. <em>BMC Gastroenterology.</em> 12:1-0.</div>
+            <div class="pub-entry"><span class="year-tag">2014</span><strong>4.</strong> Umar M, Khan AG, Abbas Z, et al. WGO global guidelines: hepatitis C. <em>J Clin Gastroenterol.</em> 48(3):204-17.</div>
+            <div class="pub-entry"><span class="year-tag">2014</span><strong>5.</strong> Khan HA, Umar M, Nisar G, et al. Safety of propofol sedation in ERCP. <em>Arab J Gastroenterol.</em> 15(1):32-5.</div>
+            <div class="pub-entry"><span class="year-tag">2014</span><strong>6.</strong> Khurram M, Qayyum W, Hassan SJ, Umar M, et al. Dengue hemorrhagic fever comparison. <em>J Infect Public Health.</em> 7(6):489-95.</div>
+            <div class="pub-entry"><span class="year-tag">2015</span><strong>7.</strong> Taha M, Tanaka J, Tarifi H, Umar M, et al. Strategies to manage HCV burden. <em>J Viral Hepat.</em> 22:42-65.</div>
+            <div class="pub-entry"><span class="year-tag">2020</span><strong>8.</strong> Roberts I, Shakur-Still H, Afolabi A, Umar M, et al. HALT-IT trial. <em>Lancet.</em> 395(10241):1927-1936.</div>
+            <div class="pub-entry"><span class="year-tag">2020</span><strong>9.</strong> Khalid J, Umar M, Ur-Rehman T, et al. Tumor aggression in HCV-HCC. <em>Infectious Agents and Cancer.</em> 15:1-3.</div>
+            <div class="pub-entry"><span class="year-tag">2024</span><strong>10.</strong> Feng G, Targher G, Byrne CD, Umar M, et al. Global Burden of Metabolically Dysregulated Liver Disease. <em>JHEP Reports.</em> 101271.</div>
+            <div class="pub-entry"><span class="year-tag">2025</span><strong>11.</strong> Mehmood A, Mahjabeen I, Reed S, Umar M, et al. DDR pathway proteins and breast cancer. <em>Future Oncology.</em> 1-1.</div>
+          </div>
+        </div>
+
+        <!-- National Publications -->
+        <div class="publication-item reveal" data-category="national">
+          <div class="year">🇵🇰 National Publications</div>
+          <h4>Complete List of National Research Papers</h4>
+          <div class="pub-list-compact">
+            <div class="pub-entry"><span class="year-tag">2026</span><strong>1.</strong> Aslam A, Naz FF, Nadeem SF, Umar M, et al. CRISPR-Cas with Nano Drug Delivery. <em>Int J Drug Del Tech.</em> 16(60):491-498.</div>
+            <div class="pub-entry"><span class="year-tag">2026</span><strong>2.</strong> Shahid R, Khalid R, Rafi S, Umar M, et al. Dengue in pediatric cases. <em>J Rawalpindi Med Coll.</em> 30(2).</div>
+            <div class="pub-entry"><span class="year-tag">2026</span><strong>3.</strong> Mehmood A, Mahjabeen I, Nisar A, Umar M, et al. CHEK1 gene in breast cancer. <em>Cancer Invest.</em> 1-17.</div>
+            <div class="pub-entry"><span class="year-tag">2025</span><strong>4.</strong> Khurram M, Umar M, Jabeen K, et al. Dengue shock syndrome predictors. <em>NUST J Nat Sci.</em> 10(2):42-54.</div>
+            <div class="pub-entry"><span class="year-tag">2025</span><strong>5.</strong> Umar M, Khan JS, Mughal AM, Riaz M. Gaza students at RMU. <em>J Rawalpindi Med Coll.</em> 29(3).</div>
+            <div class="pub-entry"><span class="year-tag">2024</span><strong>6.</strong> Umar M, Akhter TS, Hussain T, et al. National Consensus Guidelines for Hepatitis C. <em>J Rawalpindi Med Coll.</em> 1(1).</div>
+            <div class="pub-entry"><span class="year-tag">2024</span><strong>7.</strong> Ahmed S, Umar M, Iqbal M, et al. MRCP for pancreaticobiliary disorders. <em>NUST J Nat Sci.</em> 9(3):41-8.</div>
+            <div class="pub-entry"><span class="year-tag">2023</span><strong>8.</strong> Shahid R, Kahlid R, Umar M, Khan S. 360-degree Evaluation of residents. <em>J Rawalpindi Med Coll.</em> 27(1):187-194.</div>
+            <div class="pub-entry"><span class="year-tag">2022</span><strong>9.</strong> Shahid R, Zeb S, Yasmeen S, Umar M, et al. Digital learning amid COVID-19. <em>Rawal Med J.</em> 47(1):195.</div>
+            <div class="pub-entry" style="color:var(--primary); font-weight:700; text-align:center; padding:14px;">... and 200+ more national publications</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERTISE ========== -->
+  <section id="expertise">
+    <div class="container">
+      <div class="section-header-left reveal">
+        <span class="section-eyebrow">Clinical &amp; Academic Domains</span>
+        <h2>Areas of Expertise</h2>
+        <p>Comprehensive skills in clinical care, research, and medical education</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">🔬</div>
+          <h3>Gastroenterology &amp; Hepatology</h3>
+          <ul class="skill-list">
+            <li>Advanced Therapeutic Endoscopy</li>
+            <li>ERCP &amp; EUS Procedures</li>
+            <li>Hepatitis B &amp; C Management</li>
+            <li>Liver Transplantation</li>
+            <li>Portal Hypertension</li>
+            <li>Hepatocellular Carcinoma</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🏥</div>
+          <h3>Clinical Excellence</h3>
+          <ul class="skill-list">
+            <li>35+ Years Clinical Experience</li>
+            <li>General Medicine</li>
+            <li>Critical Care Management</li>
+            <li>Emergency Medicine</li>
+            <li>Interventional Procedures</li>
+            <li>Patient Care Leadership</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📚</div>
+          <h3>Medical Education</h3>
+          <ul class="skill-list">
+            <li>Curriculum Development</li>
+            <li>Competency-Based Education</li>
+            <li>Faculty Development</li>
+            <li>Residency Program Design</li>
+            <li>Assessment Innovation</li>
+            <li>E-Learning Implementation</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">💼</div>
+          <h3>Leadership &amp; Administration</h3>
+          <ul class="skill-list">
+            <li>University Management</li>
+            <li>Strategic Planning</li>
+            <li>Financial Management</li>
+            <li>Human Resource Development</li>
+            <li>Quality Assurance</li>
+            <li>Stakeholder Engagement</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🌍</div>
+          <h3>International Collaboration</h3>
+          <ul class="skill-list">
+            <li>WGO Guideline Development</li>
+            <li>ACG Governor for Pakistan</li>
+            <li>APASL Leadership</li>
+            <li>International Faculty</li>
+            <li>Global Partnership Building</li>
+            <li>Cross-Cultural Exchange</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📊</div>
+          <h3>Research &amp; Innovation</h3>
+          <ul class="skill-list">
+            <li>Clinical Research Design</li>
+            <li>Publication Excellence</li>
+            <li>Grant Management</li>
+            <li>Research Mentorship</li>
+            <li>Innovation Integration</li>
+            <li>Evidence-Based Practice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMMUNITY SERVICE ========== -->
+  <section id="community">
+    <div class="container">
+      <div class="section-header-left reveal" style="border-left-color: var(--indigo);">
+        <span class="section-eyebrow">Humanitarian &amp; Public Health</span>
+        <h2>Community Service &amp; Outreach</h2>
+        <p>Committed to serving communities beyond hospital walls</p>
+      </div>
+      <div class="community-grid">
+        <div class="community-card reveal">
+          <h3>🌊 Flood Relief Programs</h3>
+          <p><strong>2010 Floods:</strong> Renovated flood-affected DHQ Hospital Nowshera (Rs. 4 million), established Rawalians Homes in Daryabad (US$ 200,000).</p>
+          <p><strong>2022 Floods:</strong> Led RMU Flood Relief Committee collecting Rs. 10 million. Organized medical camps across all four provinces with 120 doctors treating 13,000 patients.</p>
+          <p><strong>2025 Floods:</strong> Coordinated flood relief camps in KPK and Punjab, treating thousands in Kasur, Jhang, Buner, and other areas.</p>
+        </div>
+        <div class="community-card reveal">
+          <h3>❤️ Public Health Initiatives</h3>
+          <ul>
+            <li><strong>Hepatitis Awareness:</strong> Annual World Hepatitis Day programs since 1998, free Hepatitis B vaccination</li>
+            <li><strong>COVID-19 Response:</strong> Comprehensive response including telemedicine, testing, treatment, and vaccination</li>
+            <li><strong>Dengue Management:</strong> Protocols and awareness programs for prevention and treatment</li>
+            <li><strong>Obesity &amp; Diabetes:</strong> Obesity and Diabetes Mellitus Free Rawalpindi City Initiative</li>
+            <li><strong>Rural Health:</strong> Ghulam Rasool Memorial Rural Health Program (1995-2001)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Reach Out</span>
+        <h2>Get in Touch</h2>
+        <p>Connect for collaborations, consultations, or academic inquiries</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-icon">📧</div>
+            <div class="contact-details">
+              <h4>Email</h4>
+              <p><a href="mailto:drumarpk@yahoo.com">drumarpk@yahoo.com</a></p>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">📱</div>
+            <div class="contact-details">
+              <h4>Phone</h4>
+              <p><a href="tel:+923335118283">0333-5118283</a></p>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">🌐</div>
+            <div class="contact-details">
+              <h4>Website</h4>
+              <p><a href="http://www.drumarpk.com" target="_blank" rel="noopener">www.drumarpk.com</a></p>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">🏢</div>
+            <div class="contact-details">
+              <h4>Office Address</h4>
+              <p>Vice Chancellor Office<br />Rawalpindi Medical University<br />Tipu Road, Rawalpindi, Pakistan</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form reveal">
+          <h3>Send a Message</h3>
+          <form id="contactForm" method="post" action="https://profumar.com/wp-admin/admin-post.php">
+            <input type="hidden" name="action" value="umar_contact">
+            <input type="hidden" id="umar_nonce" name="umar_nonce" value="92b3092983" />
+            <input type="hidden" name="_wp_http_referer" value="/" />
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-secondary" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Prof. Dr. Muhammad Umar</h3>
+        <p>Former Vice Chancellor, Rawalpindi Medical University</p>
+        <p>Distinguished Gastroenterologist &amp; Hepatologist</p>
+        <p>Hilal-i-Imtiaz, Sitara-i-Imtiaz</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#career">Career</a>
+        <a href="#academic">Academic Profile</a>
+        <a href="#publications">Publications</a>
+        <a href="#community">Community</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h3>Professional Memberships</h3>
+        <a href="#academic">American College of Gastroenterology</a>
+        <a href="#publications">World Gastroenterology Organisation</a>
+        <a href="#academic">Royal College of Physicians</a>
+        <a href="#publications">Pakistan Society of Gastroenterology</a>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <p>Email: drumarpk@yahoo.com</p>
+        <p>Phone: 0333-5118283</p>
+        <p>Web: www.drumarpk.com</p>
+        <div class="social-links">
+          <a href="mailto:drumarpk@yahoo.com" class="social-link" aria-label="Email">📧</a>
+          <a href="http://www.drumarpk.com" target="_blank" rel="noopener" class="social-link" aria-label="Website">🔗</a>
+          <a href="tel:+923335118283" class="social-link" aria-label="Phone">📱</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Prof. Dr. Muhammad Umar. All rights reserved. | Designed with Excellence</p>
+    </div>
+  </footer>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    (() => {
+      // Mobile navigation toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Hero rotating role label (drop-in animation matching reference site)
+      const roles = [
+        'Former Vice Chancellor of RMU',
+        'Distinguished Gastroenterologist & Hepatologist',
+        'Academic Mentor',
+        'Medical Researcher'
+      ];
+      const roleEl = document.getElementById('heroRoleText');
+      if (roleEl) {
+        let roleIdx = 0;
+        setInterval(() => {
+          roleIdx = (roleIdx + 1) % roles.length;
+          roleEl.style.opacity = '0';
+          roleEl.style.transform = 'translateY(8px)';
+          setTimeout(() => {
+            roleEl.textContent = roles[roleIdx];
+            roleEl.style.transition = 'none';
+            roleEl.style.transform = 'translateY(-10px)';
+            void roleEl.offsetHeight;
+            roleEl.style.transition = 'opacity 0.32s ease, transform 0.32s ease';
+            roleEl.style.opacity = '1';
+            roleEl.style.transform = 'translateY(0)';
+          }, 240);
+        }, 2800);
+      }
+
+      // Navbar shadow & Back-to-top visibility
+      const navbar = document.getElementById('navbar');
+      const backToTop = document.getElementById('backToTop');
+      const onScroll = () => {
+        if (window.scrollY > 40) {
+          navbar && navbar.classList.add('scrolled');
+        } else {
+          navbar && navbar.classList.remove('scrolled');
+        }
+        if (window.scrollY > 360) {
+          backToTop && backToTop.classList.add('visible');
+        } else {
+          backToTop && backToTop.classList.remove('visible');
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Scroll reveal observer
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('active'));
+      }
+
+      // Publications filter tabs
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const pubItems = document.querySelectorAll('.publication-item');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          pubItems.forEach((item) => {
+            const cat = item.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              item.classList.remove('is-hidden');
+              item.classList.add('active');
+            } else {
+              item.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+      // Hero & About portrait loader: prefers local transparent cutout PNG if present,
+      // otherwise keeps original Prof-M-Umar.jpg with soft edge blending, or shows fallback
+      const heroPortrait = document.getElementById('heroPortrait');
+      const portraitFallback = document.getElementById('portraitFallback');
+      const aboutPortraits = document.querySelectorAll('.about-image img.umar-portrait');
+
+      if (heroPortrait && portraitFallback) {
+        const showFallback = () => {
+          heroPortrait.style.display = 'none';
+          portraitFallback.style.display = 'flex';
+        };
+        heroPortrait.addEventListener('error', showFallback);
+
+        const tryCandidates = [
+          { src: './portrait.png', cutout: true },
+          { src: './Prof-M-Umar.png', cutout: true },
+          { src: './Prof-M-Umar.jpg', cutout: false }
+        ];
+
+        const testNext = (index) => {
+          if (index >= tryCandidates.length) return;
+          const candidate = tryCandidates[index];
+          const probe = new Image();
+          probe.onload = () => {
+            heroPortrait.removeEventListener('error', showFallback);
+            heroPortrait.style.display = 'block';
+            portraitFallback.style.display = 'none';
+            heroPortrait.classList.toggle('soft-blend', !candidate.cutout);
+            heroPortrait.src = candidate.src;
+            aboutPortraits.forEach((img) => {
+              img.parentElement.style.display = '';
+              img.src = candidate.src;
+            });
+          };
+          probe.onerror = () => testNext(index + 1);
+          probe.src = candidate.src;
+        };
+        testNext(0);
+      }
+    })();
+  </script>
+</body>
+</html>
